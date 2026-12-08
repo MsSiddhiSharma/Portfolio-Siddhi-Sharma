@@ -382,3 +382,80 @@
                 <article class="cert-card-full">
                     <div class="cert-content-body">
                         <div class="cert-issuer-row">
+                            <span class="cert-issuer">NPTEL</span>
+                            <span class="cert-date">Issued Oct 2025</span>
+                        </div>
+                        <h3>Cloud Computing</h3>
+                        <div class="cert-cred-id">Credential ID: NPTEL25CS107S456601617</div>
+                        <p class="cert-desc">
+                            Completed NPTEL certification in cloud architectures, virtualization, distributed storage models, and cloud service security foundations.
+                        </p>
+                        <div class="skill-pills">
+                            <span class="skill-pill">Cloud Computing</span>
+                            <span class="skill-pill">Cloud Architecture</span>
+                        </div>
+                        <div class="cert-actions">
+                            <a href="https://www.linkedin.com/in/siddhi-sharma-375660248/overlay/Certifications/2101033057/treasury/?profileId=ACoAAD1SMAkBuz_vJa1pyrIp5wv2K3Mz4GzPkWE" target="_blank" rel="noopener noreferrer" class="action-btn btn-primary">
+                                View on LinkedIn →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Infosys IoT -->
+                <article class="cert-card-full">
+                    <div class="cert-content-body">
+                        <div class="cert-issuer-row">
+                            <span class="cert-issuer">Infosys</span>
+                            <span class="cert-date">Issued Aug 2025</span>
+                        </div>
+                        <h3>IoT (Internet of Things)</h3>
+                        <p class="cert-desc">
+                            Completed Infosys certification covering connected device ecosystems, sensor communication protocols, and IoT system architecture.
+                        </p>
+                        <div class="skill-pills">
+                            <span class="skill-pill">IoT</span>
+                            <span class="skill-pill">Connected Systems</span>
+                        </div>
+                        <div class="cert-actions">
+                            <a href="https://www.linkedin.com/in/siddhi-sharma-375660248/overlay/Certifications/2101302058/treasury/?profileId=ACoAAD1SMAkBuz_vJa1pyrIp5wv2K3Mz4GzPkWE" target="_blank" rel="noopener noreferrer" class="action-btn btn-primary">
+                                View on LinkedIn →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Certificate Image Lightbox -->
+    <div id="certModal" class="modal-overlay" onclick="closeCertModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close" onclick="closeCertModal()">✕ Close</button>
+            <img id="modalImg" src="" alt="" class="modal-image">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function openCertModal(src, altText) {
+            const modal = document.getElementById('certModal');
+            const img = document.getElementById('modalImg');
+            img.src = src;
+            img.alt = altText;
+            modal.classList.add('active');
+        }
+
+        function closeCertModal() {
+            const modal = document.getElementById('certModal');
+            modal.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCertModal();
+            }
+        });
+    </script>
+</body>
+</html>
