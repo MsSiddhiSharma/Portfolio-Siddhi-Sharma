@@ -314,3 +314,66 @@
             font-size: 0.92rem;
         }
 
+        .skill-list li strong {
+            color: var(--text-primary);
+        }
+
+        .skill-list li::before {
+            content: '› ';
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .profile-banner-grid {
+                grid-template-columns: 1fr;
+            }
+            .projects-grid, .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme preload">
+    <div class="page-transition"></div>
+
+    <div class="bg-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <div class="page-header animate-item delay-1">
+            <a href="index.html" class="back-btn page-link">← Return Home</a>
+            <h1 class="glitch-title" data-text="Projects &amp; Skills">Projects &amp; Skills</h1>
+        </div>
+
+        <!-- Academic Snapshot + Pop-Out Cutout -->
+        <section class="animate-item delay-1">
+            <div class="profile-banner-grid">
+                <div class="snapshot-card">
+                    <div class="snapshot-item">
+                        <span class="snapshot-label">Degree</span>
+                        <span class="snapshot-value">B.Tech CSE (Cybersecurity)</span>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="snapshot-label">Academic Standing</span>
+                        <span class="snapshot-value">3rd Year Undergraduate</span>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="snapshot-label">Core Languages</span>
+                        <span class="snapshot-value">Python &amp; Java</span>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="snapshot-label">Internship Tracks</span>
+                        <span class="snapshot-value">Red Teaming &bull; AppSec &bull; AI/ML Sec</span>
+                    </div>
+                </div>
+
+                <div class="mini-cutout-stage" aria-label="Siddhi Sharma cutout portrait">
