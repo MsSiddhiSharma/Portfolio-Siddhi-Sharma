@@ -286,3 +286,75 @@ a {
     font-size: 0.9rem;
     color: var(--accent-blue);
     margin-right: 0.5rem;
+}
+
+.focus-pill {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+}
+
+.focus-pill:hover {
+    background: rgba(0, 229, 255, 0.1);
+    border-color: var(--accent-cyan);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Tech Branding & Logo Animation */
+.branding-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.custom-logo-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    perspective: 1000px;
+    animation: gentle-float 8s ease-in-out infinite;
+}
+
+@keyframes gentle-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.main-logo-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.4));
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.custom-logo-container:hover .main-logo-img {
+    transform: scale(1.05) rotateX(10deg) rotateY(-10deg);
+    filter: drop-shadow(-15px 20px 25px rgba(0, 229, 255, 0.6));
+}
+
+/* 3D Pop-Out Photo Cutout Styling */
+.cutout-stage {
+    position: relative;
+    width: 380px;
+    height: 430px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 0 auto;
+    perspective: 1100px;
+    animation: gentle-float 8s ease-in-out infinite;
+}
+
+.cutout-ring-backdrop {
