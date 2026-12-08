@@ -167,3 +167,88 @@
 
         .row-details {
             display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .row-label {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+        }
+
+        .row-value {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-row:hover .row-value {
+            color: #fff;
+        }
+
+        .row-arrow {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            opacity: 0;
+            transform: translateX(-15px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .contact-row:hover .row-arrow {
+            opacity: 1;
+            transform: translateX(0);
+            color: var(--accent-cyan);
+        }
+
+        /* Professional Scroll Reveal Animation */
+        .animate-row {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .animate-row.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .contact-row {
+                padding: 1rem;
+            }
+            .row-icon-cell {
+                margin-right: 1rem;
+            }
+            .row-value {
+                font-size: 1rem;
+                word-break: break-all;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="dark-theme preload">
+    <div class="page-transition"></div>
+
+    <div class="bg-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <div class="page-header animate-item delay-1">
+            <a href="index.html" class="back-btn page-link">← Return Home</a>
