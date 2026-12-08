@@ -4,3 +4,9 @@ Personal cybersecurity portfolio showcasing projects, internship-focused skills,
 
 ## Focus Areas
 - **Red Teaming & Offensive Security**
+- **Application Security (AppSec)**
+- **AI/ML + Cybersecurity**
+
+## Featured Projects
+- **ML-Based Network Intrusion Detection System (NIDS)**
+- **Data Leakage Detection in Cloud Storage Using Machine Learning**
