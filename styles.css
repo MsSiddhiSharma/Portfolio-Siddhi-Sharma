@@ -214,3 +214,75 @@ a {
     align-items: center;
     flex-grow: 1;
     margin-bottom: var(--spacing-xl);
+}
+
+@media (max-width: 900px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   Modern Profile Section (Typography Focus)
+   ========================================= */
+.profile-content-modern {
+    padding: var(--spacing-md) 0;
+    max-width: 90%;
+}
+
+.profile-heading {
+    font-size: 1.2rem;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.profile-heading::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--accent-blue);
+    transition: width 0.3s ease;
+}
+
+.profile-content-modern:hover .profile-heading::after {
+    width: 100%;
+}
+
+.profile-text p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.profile-text .lead-text {
+    font-size: 1.4rem;
+    color: #ffffff;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    border-left: 3px solid rgba(0, 229, 255, 0.4);
+    padding-left: 1.5rem;
+}
+
+.focus-badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2rem;
+}
+
+.focus-label {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--accent-blue);
+    margin-right: 0.5rem;
