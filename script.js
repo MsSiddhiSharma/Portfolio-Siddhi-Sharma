@@ -98,3 +98,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 100);
     }
 });
+
+/**
+ * Forces a download of a file by fetching it as a blob. 
+ * This bypasses the default browser behavior of navigating to the file.
+ */
+window.forceDownload = async function(url, filename) {
+    // Browsers strictly prevent direct forced downloads from local file system protocols
+    if (window.location.protocol === 'file:') {
+        window.open(url, '_blank');
+        return;
+    }
+
+    try {
+        const response = await fetch(url);
+        const blob = await response.blob();
+        const blobUrl = window.URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = blobUrl;
+        a.download = filename;
+        
+        document.body.appendChild(a);
+        a.click();
+        
+        // Clean up
+        window.URL.revokeObjectURL(blobUrl);
+        document.body.removeChild(a);
+    } catch (error) {
+        console.error('Download failed:', error);
+        window.open(url, '_blank');
+    }
+};
