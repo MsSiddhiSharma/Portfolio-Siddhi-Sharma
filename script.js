@@ -31,3 +31,36 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         interactiveCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Calculate 3D tilt based on mouse position relative to center
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const tiltX = -((y - centerY) / centerY) * 8; // Max 8 degrees vertical tilt
+                const tiltY = ((x - centerX) / centerX) * 8;  // Max 8 degrees horizontal tilt
+                
+                // Apply 3D transform dynamically
+                card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale3d(1.02, 1.02, 1.02)`;
+                card.style.zIndex = "10";
+                
+                // Apply glow if it exists on the card
+                const glow = card.querySelector('.hover-glow');
+                if(glow) {
+                    glow.style.left = `${x}px`;
+                    glow.style.top = `${y}px`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                // Reset to default on mouse out gracefully
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                card.style.zIndex = "1";
+            });
+        });
+    }
+
+    // Page Transition Logic
+    const pageLinks = document.querySelectorAll('.page-link');
