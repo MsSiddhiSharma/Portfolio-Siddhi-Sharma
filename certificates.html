@@ -228,3 +228,80 @@
         }
 
         .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 92vw;
+            max-height: 90vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.75rem;
+        }
+
+        .modal-close {
+            background: rgba(0, 229, 255, 0.14);
+            color: #fff;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 6px;
+            padding: 0.4rem 0.85rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-cyan);
+            color: #000000;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 82vh;
+            border-radius: 8px;
+            border: 1px solid var(--accent-cyan);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.22);
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .cert-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme preload">
+    <div class="page-transition"></div>
+
+    <div class="bg-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <div class="page-header animate-item delay-1">
+            <a href="index.html" class="back-btn page-link">← Return Home</a>
+            <h1 class="glitch-title" data-text="Certificates">Certificates</h1>
+        </div>
+
+        <section class="animate-item delay-2">
+            <p class="certs-subtitle">
+                Verified certifications and training credentials across Cybersecurity, Ethical Hacking, Cloud Computing, AI/LLMs, and IoT.
+            </p>
+
+            <div class="cert-detail-grid">
+                <!-- 1. EduSkills Ethical Hacking -->
+                <article class="cert-card-full">
+                    <div class="cert-preview-box" onclick="openCertModal('assets/eduskills-ethical-hacking.avif', 'EduSkills Academy — Ethical Hacking Certificate')">
+                        <img src="assets/eduskills-ethical-hacking.avif" alt="EduSkills Academy Ethical Hacking Certificate">
+                    </div>
+                    <div class="cert-content-body">
+                        <div class="cert-issuer-row">
