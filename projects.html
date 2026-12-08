@@ -61,3 +61,66 @@
             gap: 1.5rem;
             align-items: center;
         }
+
+        .snapshot-card {
+            background: linear-gradient(135deg, rgba(16, 16, 20, 0.85) 0%, rgba(6, 6, 8, 0.94) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: 16px;
+            padding: 1.75rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+        }
+
+        .mini-cutout-stage {
+            position: relative;
+            width: 240px;
+            height: 270px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            perspective: 900px;
+            margin: 0 auto;
+        }
+
+        .mini-cutout-pedestal {
+            position: absolute;
+            bottom: 0;
+            left: 12px;
+            right: 12px;
+            height: 78%;
+            border-radius: 18px;
+            background: linear-gradient(155deg, rgba(16, 16, 20, 0.85) 0%, rgba(4, 4, 6, 0.96) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 229, 255, 0.12);
+            overflow: hidden;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+        }
+
+        .mini-cutout-pedestal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 35%, rgba(0, 229, 255, 0.2), transparent 70%);
+        }
+
+        .mini-cutout-img {
+            position: relative;
+            z-index: 2;
+            height: 104%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            object-position: bottom center;
+            filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.35)) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.65));
+            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease;
+        }
+
+        .mini-cutout-stage:hover .mini-cutout-pedestal {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.7), 0 0 32px rgba(0, 229, 255, 0.28);
+            transform: rotateX(4deg) rotateY(-4deg);
