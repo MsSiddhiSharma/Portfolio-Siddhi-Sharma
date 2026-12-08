@@ -82,3 +82,88 @@
         .section-subtitle {
             color: var(--text-secondary);
             font-size: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .contact-rows-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: rgba(12, 12, 14, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-row::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-cyan);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s ease;
+        }
+
+        .contact-row:hover {
+            background: rgba(18, 18, 22, 0.94);
+            border-color: rgba(0, 229, 255, 0.3);
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .contact-row:hover::before {
+            transform: scaleY(1);
+        }
+
+        .row-icon-cell {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            margin-right: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .row-logo {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-cyan);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .contact-row:hover .row-icon-cell {
+            background: rgba(0, 229, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .contact-row:hover .row-logo {
+            transform: scale(1.2);
+        }
+
+        /* Specific logo colors on hover */
+        .contact-row:hover .linkedin-color {
+            color: #0077b5;
+        }
+
+        .contact-row:hover .github-color {
+            color: #ffffff;
+        }
+
+        .row-details {
+            display: flex;
