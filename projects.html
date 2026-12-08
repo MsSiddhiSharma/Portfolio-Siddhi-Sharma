@@ -187,3 +187,66 @@
             letter-spacing: 1.5px;
         }
 
+        .project-card h3 {
+            font-size: 1.35rem;
+            color: #fff;
+            line-height: 1.35;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+
+        .project-highlights {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .project-highlights li::before {
+            content: '▹ ';
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 0.5rem;
+        }
+
+        .tech-tag {
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            padding: 0.28rem 0.7rem;
+            border-radius: 50px;
+        }
+
+        .project-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            padding: 0.7rem 1.1rem;
+            border-radius: 6px;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+
+        .project-link-btn:hover {
