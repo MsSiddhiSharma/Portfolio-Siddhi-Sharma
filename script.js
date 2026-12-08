@@ -64,3 +64,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Page Transition Logic
     const pageLinks = document.querySelectorAll('.page-link');
+    
+    pageLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            // Only interupt if it's the same origin
+            if(link.hostname === window.location.hostname && link.target !== '_blank') {
+                e.preventDefault();
+                const targetUrl = link.href;
+                
+                document.body.classList.remove('loaded');
+                document.body.classList.add('page-leaving');
+                
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 800); // Matches updated cinematic shutter transition duration
+            }
+        });
+    });
+
+    // Optional: Typewriter effect for terminal title
+    const terminalTitle = document.querySelector('.terminal-title');
+    if(terminalTitle) {
+        const text = terminalTitle.innerText;
+        terminalTitle.innerText = '';
+        let i = 0;
+        const typeWriter = setInterval(() => {
+            if(i < text.length) {
+                terminalTitle.innerText += text.charAt(i);
+                i++;
+            } else {
+                clearInterval(typeWriter);
+            }
+        }, 100);
+    }
+});
